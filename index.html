@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dieta AAA</title>
+<meta name="claude:search" content="Aplicativo da Dieta AAA (antiácida, antioxidante e anti-inflamatória) com a dietética oriental dos cinco elementos. A pessoa toca na roda de Fogo, Terra, Metal, Água e Madeira, consulta a tabela de alimentos com filtros, faz o teste Yin ou Yang, vê síndromes energéticas com alimentos e receitas, e os cardápios Yin e Yang. Visual amarelo e azul com as cores dos elementos, como um guia de nutrição e livro de receitas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf5,#14161b);--panel:light-dark(#ffffff,#1d2027);--ink:light-dark(#1d2433,#eef0f4);--soft:light-dark(#5a6275,#a8afbf);--line:light-dark(#ece4c8,#2c313b);--sol:#e6c62e;--azul:light-dark(#2a4c9c,#8fb0ff);--hero:light-dark(#e6c62e,#23262e);--heroink:light-dark(#22408a,#f3d64a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:72px}
+h1,h2,h3{font-family:"Bree Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.topo{background:var(--hero);color:var(--heroink)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.marca{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:inherit}
+.marca b{font:400 26px "Bree Serif",serif;white-space:nowrap}
+@media(max-width:560px){.marca span{display:none}}
+.marca span{font-size:14px;font-weight:700;opacity:.85}
+nav.menu{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav.menu a{flex:1;text-align:center;text-decoration:none;color:var(--soft);font-size:12px;font-weight:700;padding:6px 2px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:10px}
+nav.menu a svg{width:22px;height:22px}
+nav.menu a[aria-current=page]{color:var(--azul);background:light-dark(#f4efd9,#262a33)}
+@media(min-width:900px){body{padding-bottom:0}nav.menu{position:static;border:0;background:transparent;justify-content:flex-end;gap:4px;padding:0}nav.menu a{flex:none;flex-direction:row;font-size:15px;padding:8px 12px;color:var(--heroink)}nav.menu a svg{display:none}nav.menu a[aria-current=page]{background:rgba(0,0,0,.08);color:var(--heroink)}}
+</style>
+<header class="topo"><div class="wrap">
+ <a class="marca" href="#inicio"><b>Dieta AAA</b><span>Antiácida · Antioxidante · Anti-inflamatória</span></a>
+ <nav class="menu" id="menu" aria-label="Seções"></nav>
+</div></header>
+<main id="app"></main>
+
+<style>
+.hero{background:var(--hero);color:var(--heroink);padding:8px 0 34px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(32px,5vw,50px);margin-bottom:10px}
+.hero p{font-size:17px;max-width:56ch;margin:0 0 16px;color:light-dark(#1d2a52,#d9dce3)}
+#roda{width:100%;max-width:520px;display:block;margin:0 auto}
+#roda g.f{cursor:pointer}
+#roda{color:var(--heroink)}
+#roda path.s{fill:#fff;fill-opacity:0;stroke:#fff;stroke-opacity:0;stroke-width:4;transition:fill-opacity .2s,stroke-opacity .2s}
+#roda g.f:hover path.s,#roda g.f:focus path.s{fill-opacity:.22;stroke-opacity:1}
+#roda .rot{font:400 34px "Bree Serif",serif;letter-spacing:.5px}
+#roda .rot-metal{fill:light-dark(#4b4f56,#c9cdd4)!important}#roda .rot-terra{fill:light-dark(#7d4f0c,#e0a64a)!important}#roda .rot-fogo{fill:light-dark(#b0141a,#ff6b6b)!important}
+#roda g.f:hover .rot,#roda g.f:focus .rot{text-decoration:underline}
+#roda g.f{outline:none}
+
+.atalhos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.atalhos a{background:light-dark(rgba(255,255,255,.72),#2c3039);color:var(--ink);text-decoration:none;border-radius:14px;padding:14px;min-height:64px;display:block}
+.atalhos a b{display:block;font:400 19px "Bree Serif",serif;color:var(--azul)}
+.atalhos a span{font-size:14px;color:var(--soft)}
+.sec{padding:34px 0}
+.sec h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+.lead{color:var(--soft);max-width:68ch;margin:0 0 18px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.tres{grid-template-columns:minmax(0,1fr)}}
+.a{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.a h3{font-size:22px;margin-bottom:6px}
+.a p{margin:0;color:var(--soft)}
+.regra{display:flex;flex-wrap:wrap;gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.regra .bar{flex:1 1 260px;display:flex;height:28px;border-radius:8px;overflow:hidden;font-size:13px;font-weight:800;color:#fff}
+.regra .bar i{display:flex;align-items:center;justify-content:center;font-style:normal}
+.livro{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:600px){.livro{grid-template-columns:minmax(0,1fr)}.livro img{max-width:200px}}
+.livro img{width:100%;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.aviso{font-size:14px;color:var(--soft);border-left:3px solid var(--sol);padding:6px 12px;margin:18px 0 0}
+</style>
+
+<style>
+.faixa{color:#fff;padding:26px 0}
+.faixa h1{font-size:clamp(32px,5vw,48px)}
+.faixa p{margin:8px 0 0;max-width:62ch;font-size:17px;opacity:.95}
+.faixa .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.faixa .tags span{background:rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 13px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:15px;text-decoration:none;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.mudo{cursor:default;color:var(--soft)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.voltar{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;text-decoration:none;opacity:.9}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;color:inherit;text-decoration:none;display:block}
+.card h3{font-size:20px;margin-bottom:4px}
+.card small{color:var(--soft);font-size:14px}
+</style>
+
+<style>
+.ferr{display:grid;gap:12px;margin-bottom:16px}
+.busca{width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);min-height:48px}
+.grupo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grupo>span{font-size:14px;font-weight:800;color:var(--soft);margin-right:4px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--soft);font-weight:800;background:light-dark(#faf6e6,#22252d)}
+td.n{font-weight:700}
+td button.lk{all:unset;cursor:pointer;font-weight:700;color:var(--azul)}
+.sim{display:inline-block;min-width:26px;text-align:center;border-radius:6px;font-weight:800;font-size:13px;padding:2px 6px}
+.sim.s{background:#2e8b3a;color:#fff}.sim.n{background:var(--line);color:var(--soft)}
+.nat{display:inline-flex;align-items:center;gap:6px}
+.conta{color:var(--soft);font-size:14px;margin:0 0 8px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--soft);font-size:13px}.stack td.n{padding-inline-start:12px;font-size:17px}.stack td.n::before{display:none}}
+</style>
+
+<style>
+.teste{display:grid;gap:8px;max-width:760px}
+.teste label{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;cursor:pointer}
+.teste input{width:22px;height:22px;accent-color:var(--azul);flex:none}
+.res{margin-top:18px;border-radius:18px;padding:20px;max-width:760px}
+.res h3{font-size:28px;margin-bottom:6px}
+.balanca{display:flex;height:16px;border-radius:9px;overflow:hidden;background:var(--line);margin:12px 0}
+.balanca i{display:block}
+.res ul{margin:8px 0 0;padding-left:1.2em}.res li{margin:6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;border:0;background:var(--azul);color:light-dark(#fff,#14161b);font-weight:800;text-decoration:none;cursor:pointer}
+.btn.sec2{background:transparent;color:var(--ink);border:1px solid var(--line)}
+</style>
+
+<style>
+details.sin{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;border-left:6px solid var(--c)}
+details.sin summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.sin summary::-webkit-details-marker{display:none}
+details.sin summary b{font:400 19px "Bree Serif",serif;display:block}
+details.sin summary small{color:var(--soft);font-size:14px}
+details.sin summary::after{content:"+";font-size:24px;color:var(--soft);flex:none}
+details.sin[open] summary::after{content:"−"}
+.corpo{padding:0 16px 16px}
+.corpo h4{margin:12px 0 6px;font-size:14px;color:var(--soft);font-weight:800}
+.rec h1{font-size:clamp(28px,4.4vw,44px);margin:6px 0 10px}
+.rec .cols{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;margin-top:16px}
+@media(max-width:720px){.rec .cols{grid-template-columns:minmax(0,1fr)}}
+.rec ul{padding-left:1.2em;margin:0}.rec li{margin:6px 0}
+.rec ol{padding-left:1.3em;margin:0}.rec ol li{margin:0 0 10px}
+.rec .sub{font-weight:800;color:var(--azul);margin-top:12px;list-style:none;margin-left:-1.2em}
+.semtexto{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:16px;color:var(--soft);margin-top:14px}
+.card2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.card2{grid-template-columns:minmax(0,1fr)}}
+.coluna{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.coluna header{padding:16px;color:#fff}
+.coluna header h3{font-size:24px}
+.coluna header p{margin:4px 0 0;font-size:14px;opacity:.92}
+.ref{padding:12px 16px;border-top:1px solid var(--line)}
+.ref b{display:block;font-size:13px;color:var(--soft);font-weight:800;margin-bottom:4px}
+.ref div{margin:4px 0}
+.ref a{color:var(--azul);font-weight:700}
+#painel{position:fixed;inset:0;z-index:40;background:rgba(10,12,18,.5);display:flex;align-items:flex-end;justify-content:center}
+#painel[hidden]{display:none}
+#painel .caixa{background:var(--bg);width:min(560px,100%);max-height:86vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px 28px}
+@media(min-width:700px){#painel{align-items:center}#painel .caixa{border-radius:20px}}
+#painel h3{font-size:28px;margin-bottom:8px}
+.props{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.props div{border-radius:12px;padding:10px;text-align:center;font-weight:800;font-size:14px}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--soft);font-size:14px}
+</style>
+<div id="painel" hidden role="dialog" aria-modal="true" aria-labelledby="ptit"><div class="caixa" id="pcx"></div></div>
+<footer><div class="wrap">Conteúdo do livro <i>Dieta AAA: Antiácida, Antioxidante, Anti-inflamatória e sua abordagem na dietética oriental</i>, de Fernando Fernandes, Antonio Moreira, Mônica Gandarela e Tânia Motta (Livraria e Editora Andreoli, 2017). As informações não substituem a avaliação de um profissional de Acupuntura e de um Nutricionista.</div></footer>
+<script>
+const TAB=[["Abacate",1,1,1,"Fria","Doce/Ácido"],["Abacaxi",1,1,1,"Fria","Doce/Ácido"],["Abóbora",1,1,1,"Morna","Doce"],["Abobrinha",1,1,1,"Morna","Doce"],["Açafrão",1,1,1,"Quente","Amargo"],["Açaí",0,1,1,"Quente","Doce/Amargo"],["Acelga",1,1,1,"Fria","Doce/Ácido"],["Acerola",1,1,1,"Fria","Doce"],["Agrião",1,1,1,"Fria","Picante/Doce"],["Água alcalina",1,1,1,"Gelada","Salgado"],["Água de coco",0,0,1,"Fria","Doce/Ácido"],["Aipim",1,0,1,"Neutra","Doce"],["Aipo (talo)",1,1,1,"Fria","Ácido"],["Alcachofra",1,1,1,"Fresca","Doce/Amargo"],["Alecrim",1,1,1,"Morna","Amargo/Picante"],["Alface",1,1,1,"Fria","Amargo/Doce/Ácido"],["Alga marinha",1,1,1,"Gelada","Salgado"],["Alho",1,1,1,"Morna","Picante"],["Alho poro",1,1,1,"Morna","Picante"],["Amaranto",1,1,1,"Neutra","Doce/Salgado"],["Ameixa seca",1,1,1,"Neutra","Doce/Ácido/Salgado"],["Amêndoa",1,1,1,"Neutra","Doce/Amargo"],["Amora",1,1,1,"Gelada","Doce/Salgado"],["Anchova",0,1,1,"Morna","Doce/Salgado"],["Arroz integral",1,0,1,"Neutra","Doce/Picante/Salgado"],["Aspargo",1,1,1,"Gelada","Amargo/Doce"],["Atum",0,1,1,"Morna","Salgado"],["Aveia",1,1,1,"Neutra/Fria","Salgado/Amargo"],["Avelã",0,1,1,"Morna","Doce/Ácido"],["Azeite de oliva",1,1,1,"Neutra/Fria","Doce/Ácido"],["Azeitona",1,1,1,"Neutra/Fria","Doce/Ácido/Amargo"],["Banana",1,0,1,"Gelada","Doce"],["Batata doce",1,1,1,"Neutra","Ácido/Doce"],["Batata inglesa",1,0,1,"Neutra","Doce"],["Berinjela",1,0,1,"Fria","Doce"],["Beterraba",1,1,1,"Neutra/Fria","Doce/Amargo"],["Brócolis",1,1,1,"Neutra","Doce"],["Brotos",1,1,1,"Fria","Doce/Ácido"],["Cacau em pó",1,1,1,"Quente","Amargo"],["Café",0,1,1,"Morna","Amargo"],["Cajú",1,1,1,"Fresca","Doce"],["Canela",1,1,1,"Quente","Picante/Doce/Salgado"],["Caqui",1,0,1,"Gelada","Doce/Amargo"],["Castanha de caju",0,1,1,"Morna","Doce/Salgado"],["Castanha do Pará",0,1,1,"Morna","Doce/Salgado"],["Cebola",1,1,1,"Morna","Picante/Doce"],["Cebolinha",1,1,1,"Morna","Picante/Amargo"],["Cenoura",1,1,1,"Neutra","Doce/Salgado"],["Cereja",1,0,1,"Morna","Doce/Salgado/Ácido"],["Cevada",0,1,1,"Fria","Doce/Salgado"],["Chá verde",1,1,1,"Morna","Amargo/Doce"],["Coco",1,0,1,"Fria","Doce"],["Coentro",1,1,1,"Morna","Picante"],["Cominho",1,1,1,"Morna","Picante"],["Couve",1,1,1,"Neutra","Doce"],["Couve de Bruxelas",1,1,1,"Neutra",""],["Couve-flor",1,1,1,"Neutra","Doce"],["Cravo",1,0,1,"Morna","Picante/Salgado"],["Damasco",1,1,1,"Morna","Ácido/Doce"],["Dente de leão",1,1,1,"Gelada","Ácido/Amargo"],["Erva-cidreira",1,0,1,"Quente","Doce/Picante"],["Ervilha",1,0,1,"Neutra","Doce"],["Espinafre",1,1,1,"Fria","Doce/Ácido"],["Estragão",1,0,1,"Neutra","Ácido"],["Feijão",1,1,1,"Fria","Salgado"],["Figo",1,0,1,"Neutra","Doce"],["Framboesa",1,1,1,"Morna","Doce/Ácido"],["Gengibre",1,1,1,"Quente","Picante"],["Gergelim",1,0,1,"Morna","Salgado/Ácido"],["Goiaba",1,1,1,"Morna","Doce"],["Gojiberry",1,1,1,"Neutra","Doce"],["Granola",0,0,1,"Neutra","Doce"],["Grão de bico",1,0,1,"Fria","Doce"],["Inhame",1,1,1,"Neutra","Doce/Ácido"],["Hortelã",1,1,1,"Fria","Picante"],["Kiwi",1,1,1,"Gelada","Ácido"],["Laranja",1,1,1,"Fria","Ácido"],["Leite materno",1,1,1,"Neutra","Doce/Salgado"],["Lentilha",1,0,1,"Fria","Doce/Salgado"],["Limão",1,1,1,"Fria","Ácido"],["Lula",0,1,1,"Fria","Salgado"],["Maçã",1,0,1,"Fria","Doce/Ácido"],["Mamão",1,1,1,"Neutra","Doce"],["Manga",1,1,1,"Fria","Doce/Ácido"],["Mangostin",1,0,1,"Fria","Doce"],["Manjericão",1,1,1,"Morna","Picante"],["Manjerona",1,1,1,"Morna","Picante"],["Mel",0,0,1,"Quente","Doce"],["Melancia",1,0,1,"Gelada","Doce"],["Melão",1,0,1,"Fria","Doce"],["Menta",1,1,1,"Fria","Picante"],["Mirtilo",1,0,1,"Fria","Doce"],["Morango",1,1,1,"Morna","Doce/Ácido"],["Mostarda (folha)",1,1,1,"Morna","Picante"],["Nabo",1,0,1,"Neutra","Picante/Doce/Amargo"],["Nectarina",1,0,1,"Morna","Doce/Ácido"],["Noz moscada",1,0,1,"Quente","Amargo/Picante"],["Noz pecan",0,0,1,"Morna","Doce"],["Óleo de coco",0,0,1,"Gelada","Doce"],["Óleo de fígado de bacalhau",1,1,1,"Fria","Salgado"],["Óleo de linhaça",1,1,1,"Fria","Amargo"],["Orégano",1,1,1,"Morna","Picante"],["Ovo de codorna",1,0,1,"Neutra","Doce"],["Páprica",1,1,1,"Morna","Amargo"],["Pepino",1,1,1,"Fria","Doce"],["Pera",1,1,1,"Neutra","Doce"],["Pêssego",1,0,1,"Morna","Doce/Ácido"],["Pimenta",1,1,1,"Quente","Picante"],["Pimentão",1,1,1,"Quente","Picante"],["Pinhão",0,0,1,"Morna","Doce"],["Pistache",0,0,1,"Morna","Picante"],["Polvo",0,1,1,"Fria","Salgado/Doce"],["Quiabo",1,0,1,"Morna","Doce/Amargo"],["Quinoa",1,1,1,"Neutra","Doce/Salgado"],["Rabanete",1,1,1,"Fria","Picante/Doce"],["Repolho",1,1,1,"Neutra","Doce/Salgado"],["Romã",1,1,1,"Gelada","Amargo"],["Rúcula",1,1,1,"Gelada","Amargo/Ácido"],["Salmão",0,1,1,"Quente","Salgado"],["Salsa",1,1,1,"Morna","Doce/Ácido"],["Saquê",1,0,0,"Quente","Doce"],["Sardinha",0,1,1,"Neutra","Doce/Salgado"],["Shiitake",1,1,1,"Fria","Doce"],["Soja",1,0,1,"Neutra","Doce/Amargo"],["Stevia",1,0,1,"Neutra","Doce"],["Tâmara",1,0,1,"Morna","Doce"],["Tangerina",1,0,1,"Fria","Doce/Ácido"],["Tofu",0,0,1,"Fria","Doce"],["Tomate",1,1,1,"Neutra","Doce/Ácido"],["Tomilho",1,1,1,"Morna","Picante"],["Truta",0,1,1,"Quente","Salgado"],["Uva",1,1,1,"Neutra","Doce/Ácido"],["Uva passa",1,0,1,"Morna","Doce"],["Valeriana",1,0,1,"Morna","Picante/Amargo"],["Vinagre de maçã",1,0,1,"Fria","Ácido"],["Vinho tinto",0,1,1,"Morna","Picante/Amargo"]];
+const ELEM=[
+ {id:'fogo',nome:'Fogo',orgao:'Coração',sabor:'Amargo',cor:'#c4161c',ciclo:'O fogo cria a terra através da cinza, mas funde o metal.'},
+ {id:'terra',nome:'Terra',orgao:'Baço/pâncreas e estômago',sabor:'Doce',cor:'#b07a1f',ciclo:'A terra contém o metal, mas absorve a água.'},
+ {id:'metal',nome:'Metal',orgao:'Pulmão e intestino grosso',sabor:'Picante',cor:'#5b5f66',ciclo:'O metal produz a água através da condensação, mas corta a madeira.'},
+ {id:'agua',nome:'Água',orgao:'Rim',sabor:'Salgado',cor:'#0f8fbf',ciclo:'A água ajuda a madeira a crescer, mas apaga o fogo.'},
+ {id:'madeira',nome:'Madeira',orgao:'Fígado e vesícula biliar',sabor:'Ácido',cor:'#2e8b3a',ciclo:'A madeira queima no fogo, mas enfraquece a terra.'}
+];
+const G={
+ qi:'Abóbora, Abobrinha, Açafrão, Aipo (talo), Alecrim, Alho, Alho poro, Amêndoa, Batata doce, Beterraba, Brócolis, Canela',
+ salq:'Ameixa seca, Anchova, Arroz integral, Atum, Canela, Castanha de caju, Cenoura, Cereja, Cravo, Gergelim, Quinoa, Repolho, Salmão, Sardinha, Truta',
+ salf:'Alga marinha, Amora, Aveia, Cevada, Feijão, Lentilha, Lula, Polvo, Óleo de fígado de bacalhau',
+ doce:'Abóbora, Aipim, Açaí, Uva passa, Figo, Tâmara, Batata doce, Stevia, Batata inglesa, Canela, Cereja, Couve, Sardinha, Couve-flor, Ovo de codorna, Pêssego, Ervilha, Nabo, Morango, Framboesa, Mel, Granola, Gojiberry, Goiaba, Inhame, Mamão, Damasco',
+ amq:'Açafrão, Açaí, Alecrim, Amêndoa, Cacau em pó, Café, Cebolinha, Chá verde, Nabo, Noz moscada, Páprica, Soja, Tomilho, Valeriana, Vinho tinto',
+ amf:'Alcachofra, Alface, Aspargo, Aveia, Azeitona, Beterraba, Caqui, Dente de leão, Óleo de linhaça, Quiabo, Romã, Rúcula',
+ docef:'Abacate, Abacaxi, Acelga, Acerola, Agrião, Alcachofra, Água de coco, Aspargo, Azeite de oliva, Banana, Berinjela, Beterraba, Brotos, Cajú, Caqui, Cevada, Espinafre, Grão de bico, Lentilha, Maçã, Manga, Melancia, Tangerina, Melão, Tofu, Óleo de coco, Pepino, Polvo, Rabanete',
+ picq:'Alecrim, Alho, Alho poro, Arroz integral, Nabo, Citronela, Cebola, Cebolinha, Coentro, Erva-cidreira, Gengibre, Manjericão, Mostarda (folha), Noz moscada, Orégano, Pimenta, Pistache, Valeriana, Vinho tinto',
+ picf:'Agrião, Hortelã, Menta, Rabanete',
+ acf:'Abacate, Abacaxi, Acelga, Aipo (talo), Alface, Dente de leão, Azeite de oliva, Azeitona, Brotos, Espinafre, Kiwi, Laranja, Limão, Maçã, Manga, Rúcula, Tangerina, Vinagre de maçã',
+ sang:'Açaí, Farinha de peixe, Fígado, Damasco, Uva passa preta'
+};
+/* síndrome: [nome, elemento, sintomas, sabor/temperatura, grupo de alimentos, grupo de receitas] */
+const SIN=[
+ ['Deficiência de Qi','geral','Dispneia, transpiração espontânea, vertigem, visão turva','Neutro, morno, quente','qi','qi'],
+ ['Deficiência de Yang Qi','geral','Cansaço, membros frios, prefere o calor, pulso profundo','Salgado, quente','salq','rimy'],
+ ['Deficiência de Yin Qi','geral','Prefere o frio, secura, pés e mãos quentes, pulso superficial','Salgado, frio','salf','rimyin'],
+ ['Deficiência de sangue','geral','Anemia, língua pálida, amenorreia, pulso fino, pele seca','Doce, quente','sang','sang'],
+ ['Estagnação de sangue','geral','Dor em forma de pontada e facada, língua com pontos violáceos','Ácido, gelado','acf','fig'],
+ ['Deficiência do Qi do Baço','terra','Empanzinamento, cansaço, necessidade de doce, pensamentos compulsivos','Doce, quente, neutro','doce','baco'],
+ ['Deficiência do Yang do Baço','terra','Empanzinamento, pés frios, cansaço','Doce, quente, neutro','doce','baco'],
+ ['Afundamento do Qi do Baço','terra','Hérnias, hemorroida, cansaço, digestão lenta','Doce, quente ou neutro','doce','baco'],
+ ['Calor no estômago','terra','Azia, halitose, epigastralgia','Doce, frio/gelado','docef','est'],
+ ['Fogo no estômago','terra','Sangramento estomacal, úlcera, azia, aftas na boca','Doce, frio, gelado','docef','est'],
+ ['Deficiência do Qi do Coração','fogo','Tristeza, insônia','Amargo, quente','amq','corq'],
+ ['Deficiência do Yang do Coração','fogo','Taquicardia, tristeza','Amargo, quente','amq','corq'],
+ ['Deficiência do Yin do Coração','fogo','Agitação interna, insônia inicial','Não informado no livro','amf','cory'],
+ ['Estagnação do Qi do Coração','fogo','Agitação interna, aftas na língua, ansiedade','Amargo, gelado','amf','cory'],
+ ['Deficiência do sangue do Coração','fogo','Insônia inicial, agitação interna e mental, pesadelos','Amargo, gelado','amf','cory'],
+ ['Estagnação do sangue do Coração','fogo','Angina, taquicardia','Amargo, gelado','amf','cory'],
+ ['Deficiência do Qi do Pulmão','metal','Cansaço, falta de ar','Picante, quente','picq','pulq'],
+ ['Calor no Pulmão','metal','Tosse seca, sinusite, dispneia','Picante, frio, gelado','picf','pulc'],
+ ['Secura no intestino grosso','metal','Constipação','Picante, frio, gelado','picf','pulc'],
+ ['Deficiência do Yin do Rim','agua','Lombalgia, pés e mãos quentes, suor noturno','Salgado, frio','salf','rimyin'],
+ ['Deficiência do Qi do Rim','agua','Lombalgia, pernas e joelhos fracos, necessidade de sal','Salgado, quente','salq','rimy'],
+ ['Deficiência do Yang do Rim','agua','Lombalgia, pés frios, baixa libido, dor nos joelhos','Salgado, quente','salq','rimy'],
+ ['Deficiência do Jing dos Rins','agua','Cabelos brancos desde cedo, lombalgia','Salgado, frio','salf','rimyin'],
+ ['Calor na vesícula biliar','madeira','Amargor na boca, cefaleia parietal, boca seca','Ácido, frio, gelado','acf','fig'],
+ ['Estagnação do Qi do Fígado','madeira','Irritabilidade, bolo na garganta','Ácido, frio','acf','fig'],
+ ['Deficiência do sangue do Fígado','madeira','Unhas fracas, escotomas cintilantes, pele seca','Ácido, frio','acf','fig'],
+ ['Deficiência do Yin do Fígado','madeira','Olhos secos, irritabilidade','Ácido, frio','acf','fig'],
+ ['Fogo no Fígado','madeira','Olhos vermelhos, cefaleia','Ácido, frio','acf','fig'],
+ ['Hiperatividade do Yang do Fígado','madeira','Enxaqueca, irritabilidade','Ácido, frio','acf','fig'],
+ ['Vento no Fígado','madeira','Tontura, tremor','Ácido, frio','acf','fig'],
+ ['Estagnação do sangue do Fígado','madeira','Pontos escuros na língua, língua violácea, irritabilidade','Ácido, frio','acf','fig']
+];
+const RG={baco:['inhame','sardinha','sfgranola'],qi:['sopabet','pureabo','saladaabo'],rimyin:['lentilha','feijao','mingau'],rimy:['cenrep','truta','risoto'],corq:['vitacai','nabo','chaverde'],cory:['alcachofra','roma','saladaverde'],est:['shake','sfest','broto','quibe'],pulq:['arrozpist','chacidreira','cebola'],pulc:['chahortela','rabanete'],fig:['sffig','saladacol','aguasab','chutney'],sang:['acaidam','duo','figado']};
+/* receitas: id → [nome, ingredientes, preparo]; preparo vazio = no livro aparece só a foto */
+const REC={
+inhame:['Requeijão de inhame',['6 inhames','1 dente de alho','3 colheres de sopa de polvilho azedo','2 colheres de sopa de azeite','1 limão','Sal a gosto'],['Descascar 6 inhames e cozinhar na panela de pressão por 30 minutos.','Amassar o inhame cozido em forma de purê.','Bater no liquidificador 2 xícaras de purê de inhame, o alho, o polvilho azedo, o azeite, sal e o limão espremido.','Bater até ficar bem cremoso.']],
+sardinha:['Sardinha assada na pressão',['1 kg de filé de sardinha fresca','8 tomates maduros sem pele e sem semente, picados em cubos grandes','1 pimentão verde cortado em tiras','2 cebolas cortadas em anéis','3 dentes de alho amassados','1/2 xícara de azeite','Limão','Salsa picadinha','Sal a gosto'],['Temperar as sardinhas com limão e sal.','Arrumar as sardinhas em camadas finas na panela de pressão, intercalando com tomate, cebola, alho, salsa e pimentão até terminar todos os ingredientes.','Acrescentar o azeite.','Cozinhar por 10 minutos após iniciar o apito da pressão.']],
+sfgranola:['Salada de frutas com granola e mel',["1 xícara de frutas da estação picadas (mamão, morango, pêssego, goiaba)", "2 colheres de sopa de granola caseira", "1 colher de chá de mel"],["Picar as frutas em cubos e colocar numa tigela.", "Cobrir com a granola na hora de servir, para não amolecer.", "Regar com o mel."],1],
+sopabet:['Sopa de beterraba com batata doce e açafrão',['2 dentes de alho','1/2 xícara de chá de cebola','1 e 1/2 xícara de chá de beterraba sem casca e picada (uma beterraba grande)','1/2 xícara de chá de batata picada','2 xícaras de chá de água','Sal a gosto'],['Refogar o alho e a cebola até dourar.','Acrescentar a beterraba picada e refogar por 5 minutos.','Adicionar a batata picada e temperar com sal e outros temperos à vontade. Refogar.','Acrescentar água e cozinhar.','Deixar esfriar e liquidificar.','Aquecer para servir.']],
+pureabo:['Purê de abóbora com leite de amêndoas',['200 g de abóbora','50 ml de leite de amêndoas','1/2 cebola pequena picada','1 colher de chá de açafrão','1 colher de chá de salsa desidratada ou fresca','1 colher de chá de alho poró desidratado ou fresco','Sal a gosto','Azeite a gosto','Coentro fresco'],['Cortar a abóbora em pedaços e cozinhar com água que os cubra ou no vapor.','Amassar com garfo.','Fritar a cebola, acrescentar a abóbora, o leite de amêndoas e os temperos.','Mexer até desgrudar do fundo.']],
+saladaabo:['Salada de abobrinha, brócolis e aipo com molho de alho e alecrim',['1 abobrinha ralada grosso','4 flores de brócolis picadas','1 xícara de aipo cortado em tiras finas','Molho: 2 colheres de sopa de azeite','Molho: 2 dentes de alho','Molho: 1 colher de sopa de alecrim','Molho: sal a gosto'],['Cozinhar no vapor todos os ingredientes ralados e picados até que fiquem al dente.','Molho: dourar os dentes de alho picados no azeite, acrescentar o alecrim e o sal.','Deixar esfriar e usar sobre a salada.']],
+lentilha:['Salada de lentilha com frutos do mar (lula e polvo)',['100 g de lentilha rosa','1 colher de sopa de cebola picada','1 dente de alho picado','1 polvo pequeno limpo','2 lulas limpas','Salsinha e cebolinha picadas','1 tomate picado sem pele e sem semente','50 ml de azeite extra virgem','Sal e pimenta-do-reino'],['Cozinhar a lentilha em água com sal, deixando-a al dente.','Cozinhar o polvo e a lula na panela de pressão por 20 minutos em água com sal e uma cebola inteira.','Cortar o polvo e as lulas cozidos em pedaços grandes e refogar com o azeite, o alho e a cebola picados.','Acrescentar o tomate e refogar.','Adicionar a salsinha e a cebolinha.','Misturar a lentilha.','Temperar com sal e pimenta-do-reino a gosto.','Servir em temperatura ambiente.']],
+feijao:['Feijão vegano',['1/2 xícara de azeite','1 cebola picada','4 dentes de alho picados','1 colher de chá de louro em pó','4 xícaras de feijão cozido','1 litro de água','1 pimenta vermelha picada sem sementes','Sal a gosto'],['Refogar no azeite a cebola e o alho até dourar.','Ferver por 10 minutos o louro em pó, o feijão, a água, o sal e a pimenta.','Retirar do fogo, bater no liquidificador e passar por uma peneira.','Ferver e servir decorado com salsa.']],
+mingau:['Mingau de aveia com geleia de amora',['1 xícara de aveia','2 xícaras de água filtrada','2 colheres de chá de açúcar demerara','Sal a gosto','Cravo a gosto','Canela em pau a gosto','Canela em pó a gosto','Geleia: 1 xícara de amora','Geleia: 1/2 xícara de açúcar demerara'],['Cozinhar todos os ingredientes, exceto a canela em pó, mexendo sempre para não grudar.','Acrescentar a canela em pó por cima e servir.','Geleia: liquidificar as amoras lavadas e sem o cabo e passar pela peneira.','Cozinhar as amoras e o açúcar, mexendo até reduzir pela metade.']],
+cenrep:['Salada de cenoura, repolho, atum e castanha moída',['2 xícaras de repolho fatiado bem fino','1 cenoura cortada em tirinhas finas','150 g de atum cozido','3 colheres de sopa de castanhas moídas','1 colher de sopa de cebolinha picada','1 colher de chá de azeite'],['Cozinhar no vapor o repolho e a cenoura por 5 minutos.','Deixar esfriar.','Acrescentar os outros ingredientes e o azeite.']],
+truta:['Truta ao molho de ameixa com gergelim',['1 filé de truta sem pele','Sal a gosto','1 colher de café de noz-moscada ralada','1 ramo de tomilho','1 ameixa fresca ou 2 ameixas secas','Azeite','1 colher de café de gergelim'],['Temperar a truta com sal, noz-moscada e tomilho.','Grelhar a truta no azeite e reservar.','No azeite que ficou na panela, cozinhar as ameixas picadas em pedaços bem pequenos; se necessário, acrescentar um pouco de água.','Cobrir a truta com o molho de ameixa e salpicar o gergelim.']],
+risoto:['Risoto de quinoa e anchova',['50 g de quinoa branca','250 ml de água','2 tomates italianos','1/2 cebola em cubinhos','1 dente de alho','2 colheres de sopa de azeite extra virgem','2 colheres de sopa de molho de tomate orgânico','1 colher de sopa de tempero verde picado','1 filé de anchova'],['Cozinhar a quinoa em 250 ml de água por 5 minutos e reservar.','Dourar a cebola no azeite, acrescentar o alho e dourar.','Colocar a quinoa já cozida e mexer.','Adicionar o molho de tomate, o filé de anchova cortado, o tempero verde e o tomate.','Desligar o fogo e servir.']],
+vitacai:['Vitamina de açaí com leite de amêndoas e cacau em pó',['200 g de polpa de açaí','150 ml de leite de amêndoas','1 colher de chá de cacau em pó','1 colher de chá de açúcar mascavo','Cubos de gelo'],['Colocar tudo no liquidificador e servir.']],
+nabo:['Nabo em conserva no vinho tinto',['200 g de nabo descascado','100 ml de vinho tinto','100 ml de água','1 colher de café rasa de sal','Grãos de pimenta-do-reino a gosto','1 colher de chá de mostarda em grãos'],['Cortar os nabos em fatias finas, adicionar o sal e deixar descansar.','Ferver por 5 minutos o vinho, a água, a pimenta e a mostarda.','Colocar o nabo neste vinho e desligar quando levantar fervura.','Depois de frio, colocar em um vidro.','Deixar curtir por 1 semana antes de consumir.']],
+chaverde:['Chá verde com valeriana e noz-moscada',["1 colher de chá de chá verde", "1 colher de chá de raiz de valeriana seca", "1 pitada de noz-moscada ralada", "250 ml de água"],["Ferver a água e esperar 2 minutos, para não amargar o chá verde.", "Colocar o chá verde e a valeriana, tampar e deixar em infusão por 5 minutos.", "Coar, salpicar a noz-moscada e tomar morno."],1],
+alcachofra:['Alcachofra ao molho de azeitona',['2 alcachofras','Molho: 1 colher de sopa de azeite','Molho: 6 azeitonas picadas','Molho: 1 colher de sopa de limão','Molho: 1 colher de chá de cebola picadinha','Molho: 1 colher de sopa de tomate picadinho','Molho: 1 dente de alho picado','Molho: salsinha','Molho: sal a gosto'],['Deixar as alcachofras de molho e lavar muito bem.','Com uma tesoura, aparar as pontinhas das pétalas.','Cozinhar em água e sal por 30 minutos e reservar.','Misturar todos os ingredientes do molho e refogar.','Regar as alcachofras com o molho e servir retirando as pétalas.']],
+roma:['Suco de romã',['1 romã'],['Cortar a romã, abri-la e mergulhar em uma tigela grande com água.','Retirar as sementes embaixo da torneira, descartando a casca e as membranas.','Separar as sementes com um coador e batê-las no liquidificador.','Coar numa peneira, pressionando a polpa para extrair o máximo de sumo.','Adoçar com açúcar demerara se necessário. Gelar e servir.']],
+saladaverde:['Salada verde (alface, rúcula e quiabo) ao molho de aspargo',['3 folhas de alface','10 folhas de rúcula','50 g de quiabo cozido','Molho: 5 aspargos médios','Molho: 2 colheres de sopa de vinho branco','Molho: 1 colher de sopa de azeite','Molho: pimenta-do-reino branca moída a gosto','Molho: sal a gosto'],['Colocar em uma panela os aspargos e o vinho e cozinhar por 10 minutos.','Liquidificar e cozinhar com o azeite por 4 minutos.','Temperar com o sal e a pimenta.','Cobrir a alface, a rúcula e o quiabo picados com o molho.']],
+shake:['Shake de abacate com água de coco',['1/2 xícara de chá de abacate','1 copo de 150 ml de água de coco','2 colheres de sopa de mel','6 folhas de hortelã fresca','1/2 limão-siciliano (raspas e suco)','Gelo a gosto'],['Bater os ingredientes no liquidificador e servir.']],
+sfest:['Salada de frutas (abacaxi, maçã, manga, melão, melancia, banana e tangerina)',["1/2 xícara de abacaxi", "1/2 maçã", "1/2 manga", "1 fatia de melão", "1 fatia de melancia", "1 banana", "1 tangerina em gomos"],["Picar todas as frutas em cubos e misturar numa tigela.", "Servir fresca, logo depois de preparar."],1],
+broto:['Salada de broto, rabanete e pepino com molho de beterraba',['50 g de broto','1 rabanete fatiado em rodelas finas','1 colher de sopa de pepino japonês em rodelas finas','Molho: 1 colher de sopa de azeite de oliva','Molho: 1 cenoura pequena em pedaços','Molho: 1/2 beterraba em pedaços','Molho: 1/4 de cebola picada','Molho: 1 dente de alho picado','Molho: 2 copos de água','Molho: 1 colher de chá de orégano seco','Molho: 1 pitada de noz-moscada','Molho: sal a gosto','Molho: 1/2 xícara de manjericão fresco picado, mais 1/2 xícara para o final'],['Refogar a cebola e o alho no azeite.','Acrescentar a cenoura, a beterraba, a água, o orégano, o manjericão, a noz-moscada e o sal.','Cozinhar até os legumes amolecerem e bater no liquidificador.','Voltar para a panela e acrescentar o restante do manjericão.','Brotos em casa: 3 colheres de sopa de sementes ou grãos (gergelim, linhaça, girassol, alfafa, lentilha, quinoa…) de molho num vidro por uma noite, fechado com filó e elástico.','No dia seguinte, escorrer e lavar duas vezes ao dia, com o vidro inclinado e a boca para baixo, em local arejado e com sombra. Em 48 horas aparecem os primeiros sinais; em uma semana o broto pode ser consumido.']],
+quibe:['Quibe de berinjela recheado com tofu',['2 berinjelas cozidas em água e sal','1 xícara de chá de trigo para quibe hidratado com água quente','2 colheres de sopa de tofu','2 colheres de sopa de salsinha e hortelã picadas','1 tomate sem pele e sem semente picado','1/2 cebola picada','2 dentes de alho','1 colher de chá de pimenta síria','2 colheres de sopa de azeite','Sal a gosto'],['Liquidificar a berinjela, a cebola, a hortelã e o alho.','Numa vasilha, juntar o trigo hidratado, a berinjela, a pimenta síria, o sal e o azeite e misturar.','Espalhar metade da massa numa assadeira untada com azeite.','Distribuir o tofu, o tomate, um pouco da salsinha e azeite.','Cobrir com o restante da massa e fazer riscos na diagonal.','Assar a 180 °C por 20 minutos.']],
+arrozpist:['Arroz integral com pistache e ervas',['1 colher de sopa de azeite','1 xícara de arroz integral lavado','2 xícaras de água fervente','1 colher de sopa de açafrão','Cebolinha picada','Estragão picado','1 colher de sopa de pistache sem casca, tostado e picado','Sal e pimenta branca moída na hora'],['Refogar o arroz no azeite.','Adicionar a água fervente, uma pitada de sal e a pimenta branca. Cozinhar por 15 minutos.','Adicionar o açafrão com 2 colheres de sopa de água quente.','Juntar as ervas picadas e quase todo o pistache, deixando um pouco para enfeitar.']],
+chacidreira:['Chá de cidreira, alecrim e gengibre',["1 colher de sopa de erva-cidreira", "1 raminho de alecrim", "3 rodelas de gengibre fresco", "250 ml de água"],["Ferver a água com o gengibre por 3 minutos.", "Desligar, juntar a erva-cidreira e o alecrim, tampar e deixar por 5 minutos.", "Coar e tomar quente."],1],
+cebola:['Cebola em conserva no vinho',['200 g de minicebolas','1 xícara de chá de vinho tinto seco','1 colher de sopa de azeite','3 grãos de pimenta-do-reino','1 folha de louro','1 colher de café de grãos de mostarda','1 colher de chá de sal'],['Descascar as cebolas, acrescentar o restante dos ingredientes e misturar.','Cozinhar por 4 minutos.','Colocar em vidro esterilizado e fechar ainda quente.','Deixar curtir por 2 semanas antes de consumir. Depois de aberto, manter refrigerado por até 15 dias.']],
+chahortela:['Chá de hortelã com menta',["1 punhado de folhas de hortelã", "1 punhado de folhas de menta", "250 ml de água"],["Ferver a água e desligar.", "Juntar as folhas, tampar e deixar por 5 minutos.", "Coar e tomar fresco ou gelado."],1],
+rabanete:['Salada de rabanete e agrião ao molho de hortelã',['1 maço de agrião','1 rabanete em rodelas finas','Molho: 1 colher de sopa de azeite','Molho: 1 colher de sopa de água','Molho: 1 colher de sopa de suco de limão','Molho: 1 pitada de sal','Molho: 1 colher de sopa de folhas de hortelã'],['Misturar todos os ingredientes do molho e reservar.','Distribuir as folhas e o rabanete numa saladeira e despejar o molho por cima.']],
+sffig:['Salada de frutas (abacate, abacaxi, kiwi, laranja, limão, maçã, manga, tangerina)',["1/2 abacate em cubos", "1/2 xícara de abacaxi", "1 kiwi", "1 laranja em gomos", "1/2 maçã", "1/2 manga", "1 tangerina em gomos", "Suco de 1/2 limão"],["Picar as frutas em cubos e misturar numa tigela.", "Regar com o suco de limão, que também evita que o abacate e a maçã escureçam.", "Servir fresca."],1],
+saladacol:['Salada colorida com folhas, laranja e maçã com casca',['Folhas de sua preferência','1 ou 2 laranjas em cubos','1 maçã grande ou 2 pequenas, com casca, em cubos','Vinho tinto ou limão a gosto para temperar','Sal a gosto','Azeite extra virgem','Ervas (orégano, ervas de Provence, ervas finas)'],['Misturar tudo.']],
+aguasab:['Água saborizada com limão e laranja',["1 litro de água filtrada", "1 limão em rodelas", "1 laranja em rodelas", "Gelo e folhas de hortelã, se quiser"],["Colocar as rodelas de limão e de laranja numa jarra com a água.", "Deixar na geladeira por pelo menos 1 hora para pegar o sabor.", "Servir com gelo e hortelã."],1],
+chutney:['Chutney de manga',['1 manga média (Palmer ou Haden) em cubos','2 colheres de sopa de cebola ralada','1 dente de alho picado','100 ml de vinagre de vinho branco','5 colheres de sopa de açúcar mascavo','2 colheres de sopa de uvas-passas brancas','1 pedaço de canela em pau','1 colher de sopa de mostarda em grãos','2 colheres de sopa de gengibre ralado','1 colher de sopa de suco de limão','Sal a gosto'],['Cozinhar a manga, a cebola, o alho, o vinagre e o açúcar até dissolver o açúcar.','Misturar as uvas-passas, o gengibre, o sal e as especiarias.','Cozinhar em fogo lento até tudo ficar macio.','Misturar o suco de limão, ajustar os temperos, retirar do fogo e resfriar.']],
+acaidam:['Açaí com calda de damasco',["200 g de polpa de açaí", "Calda: 6 damascos secos picados", "Calda: 1/2 xícara de água", "Calda: 1 colher de chá de mel"],["Calda: cozinhar os damascos na água em fogo baixo por 10 minutos, até amolecer.", "Calda: bater no liquidificador com o mel e deixar esfriar.", "Bater o açaí até ficar cremoso, servir numa tigela e cobrir com a calda."],1],
+duo:['Duo de frutas secas',["1/4 de xícara de damasco seco", "1/4 de xícara de uva-passa"],["Misturar as duas frutas secas.", "Servir uma pequena porção como lanche."],1],
+figado:['Iscas de fígado orgânico grelhado',['200 g de bife de fígado','1 pimenta ardida','1 cebola pequena em fatias grossas','1 dente de alho espremido','Azeite extra virgem'],['Retirar a pele fina dos bifes, cortar em iscas e temperar com a pimenta socada e 3 colheres de sopa de azeite.','Deixar descansar por 20 minutos.','Refogar o alho no azeite até dourar e acrescentar as iscas.','Acrescentar a cebola, marcar 2 minutos e desligar.']],
+granola:['Granola caseira',['Aveia','Óleo de coco ou de linhaça','Melado','Coco fresco ralado','Uva-passa, damasco ou tâmara','Canela','Gengibre fresco ralado','Cardamomo'],['Misturar todos os ingredientes, exceto as frutas secas, e levar ao forno por cerca de 5 minutos.','Depois, misturar as frutas secas.']],
+sopaabo:['Sopa de abóbora com gengibre',['1 abóbora (pode ser sergipana)','1 litro de água','1 cebola pequena','2 dentes de alho','2 colheres de sopa de óleo vegetal','1 colher de sopa de gengibre','1 colher de chá de canela em pó','1 colher de sopa de açúcar mascavo','Suco de 1 laranja','1/2 xícara de leite de coco fresco','1 pitada de pimenta','1 pitada de sal'],['Descascar e picar a abóbora.','Refogar a cebola, o alho e o gengibre no óleo.','Juntar a abóbora e a água e cozinhar até amolecer. Bater no liquidificador.','Voltar à panela e acrescentar o suco de laranja, a canela, o açúcar mascavo e o leite de coco. Acertar sal e pimenta.']],
+panqueca:['Panqueca de massa de banana com castanha',['2 bananas-nanicas maduras','2 ovos','1 colher de chá de manteiga','1/4 de colher de chá de fermento em pó','1/4 de colher de chá de canela em pó','1/4 de xícara de castanha-de-caju torrada, sem sal, picada grosseiramente','Mel a gosto para servir'],['Amassar bem a banana com um garfo até formar um purê rústico.','Bater os ovos e juntar ao purê; acrescentar o fermento e a canela até formar uma massa bem líquida.','Derreter a manteiga numa frigideira antiaderente em fogo médio e colocar uma concha pequena de massa.','Baixar o fogo e cozinhar cerca de 1 minuto, até as bordas dourarem. Virar e cozinhar mais 1 minuto.','Servir mornas com mel e a castanha picada.']],
+pao:['Pão integral',['450 g de farinha de trigo integral para pão','1 colher de chá de sal','2 colheres de chá de fermento biológico seco instantâneo','1 colher de chá de açúcar mascavo ou mel claro','450 ml de água morna','1 colher de sopa de farinha branca para polvilhar'],['Untar uma forma de pão de 900 g ou forrar com papel-manteiga.','Peneirar a farinha e o sal numa tigela, incluindo o farelo. Acrescentar o fermento e fazer um buraco no centro.','Misturar o açúcar ou mel à água morna, despejar no buraco e bater vigorosamente por cerca de 2 minutos.','Passar a massa para a forma, cobrir com pano úmido e deixar crescer em local aquecido por cerca de 30 minutos.','Polvilhar farinha e assar a 200 °C por 30 a 40 minutos, até dourar.','Esfriar numa grade. Conserva por até 5 dias.']],
+hummus:['Hummus (pasta de grão-de-bico)',['2 xícaras de grão-de-bico cru','Suco de 1 limão','Sal a gosto (2 colheres de chá)','3 colheres de sopa de azeite extra virgem'],['Deixar o grão-de-bico de molho por no mínimo 6 horas e cozinhar até ficar macio.','Bater no processador com um pouco da água do cozimento, o azeite, o limão e o sal, por cerca de 5 minutos.','Guardar na geladeira e servir gelado, com um fio de azeite por cima.']],
+fradinho:['Salada de feijão-fradinho com atum',['2 ovos','600 g de feijão-fradinho cozido','1 lata de atum escorrido','1 cebola','1 dente de alho','2 tomates','Sal e pimenta-do-reino a gosto','100 ml de azeite de oliva','2 colheres de sopa de vinagre (ou limão)','Salsinha picada a gosto'],['Cozinhar os ovos por 8 minutos, descascar e cortar em gomos.','Escorrer o feijão e passar na água corrente. Escorrer o atum.','Picar a cebola, amassar o alho e cortar o tomate em cubinhos.','Juntar tudo ao feijão, temperar com sal e pimenta e gelar um pouco.','Temperar com azeite e vinagre, decorar com os ovos e a salsinha.']],
+geleiapim:['Geleia de pimenta',['3 pimentas dedo-de-moça','1 maçã pequena ralada','1/2 xícara de limão espremido','1/2 xícara de água','1 xícara de açúcar'],['Ralar a maçã descascada e cortar as pimentas (deixar 1 com sementes).','Levar ao fogo baixo a maçã, as pimentas, o limão, a água e o açúcar, sem mexer.','Quando formar calda, retirar do fogo, bater no liquidificador e levar à geladeira.']],
+batatas:['Batatas assadas com noz-moscada e manjericão',['Batatas','Noz-moscada','Manjericão','Sal','Azeite'],['Cortar as batatas em palitos, sem descascar, numa assadeira antiaderente.','Salpicar sal, noz-moscada e manjericão e regar com um fio de azeite, mexendo bem.','Levar ao forno médio até ficarem sequinhas e crocantes.']],
+salmao:['Salmão grelhado ao molho de morango',['1 filé de salmão sem pele','Alho','Pimenta a gosto','Sal','4 morangos','100 ml de água','1 colher de café de mel','1 colher de café de azeite'],['Temperar o salmão com alho, pimenta e sal e grelhar.','Amassar os morangos e levar à panela com mel, azeite e sal até engrossar.','Colocar os morangos por cima do salmão e servir.']],
+macarrao:['Macarrão de abobrinha e cenoura ao sugo',['100 g de abobrinha','50 g de cenoura','50 g de tomates em cubos pequenos, sem sementes','1 colher de chá de cebola','Azeite extra virgem a gosto','Sal a gosto','1 dente de alho pequeno','Manjericão a gosto'],['Fatiar a abobrinha e a cenoura em lâminas finas, tipo espaguete.','Dourar metade da cebola e do alho num fio de azeite e acrescentar a abobrinha. Salpicar sal: a abobrinha não vai ao fogo, o calor da panela basta.','Em outra panela, dourar a cebola, refogar o tomate e salpicar sal.','Montar o espaguete em ninho, colocar o molho no meio e decorar com manjericão.']],
+hamburguer:['Hambúrguer vegano com molho de shiitake',['1 xícara de quinoa cozida','1/4 de xícara de cenoura ralada','1/4 de xícara de farelo de aveia','1/2 xícara de cebolinha picada','1 dente de alho amassado','2 colheres de chá de orégano','1 colher de chá de páprica','2 colheres de sopa de gergelim','Sal a gosto','Farinha de milho para empanar','Molho: 1 cebola roxa','Molho: 5 cogumelos shiitake grandes desidratados','Molho: 1 colher de chá de azeite','Molho: requeijão de soja','Molho: sal a gosto'],['Lavar a quinoa, deixar de molho em água quente, escorrer e cozinhar com água e sal por 15 minutos.','Misturar a quinoa, a cenoura, o alho, o orégano, a páprica e o sal; acrescentar o farelo de aveia, a cebolinha e o gergelim.','Modelar, passar na farinha de milho e assar em assadeira untada por 30 minutos, virando na metade.','Molho: hidratar os shiitakes em água quente por 20 minutos, espremer, tirar os talos duros e fatiar.','Refogar a cebola roxa no azeite, juntar os cogumelos e o requeijão de soja e cozinhar por 2 minutos.']],
+iogurte:['Iogurte caseiro',['1 litro de leite tipo A ou B','1 copo de iogurte natural'],['Ferver o leite e passar para uma vasilha de vidro, cerâmica ou ferro.','Esfriar até cerca de 45 °C (dá para manter o dedo dentro por 10 segundos).','Misturar o iogurte, tampar, cobrir com pano e deixar em local aquecido por 8 a 12 horas.','Levar à geladeira.']],
+carpaccio:['Carpaccio de melão',['Meio melão','2 colheres de sopa de polpa de maracujá','2 colheres de sopa de açúcar demerara'],['Cortar o melão em lâminas finas com um descascador e espalhar num prato. Reservar na geladeira.','Passar a polpa de maracujá pela peneira, reservando as sementes, e misturar com o açúcar. Gelar.','Na hora de servir, cobrir o melão com o maracujá e decorar com as sementes.']],
+lombo:['Lombo de porco com molho de hortelã',['150 g de lombo de porco','1 colher de chá de azeite','1 dente de alho pequeno em tiras','1 limão (casca ralada e suco)','2 colheres de sopa de hortelã picada','1 punhado de manjericão','Sal e orégano a gosto'],['Misturar o alho, o manjericão, metade da casca de limão, o orégano e o sal.','Fazer cortes no lombo a cada 2 cm, regar com a marinada e deixar 20 minutos.','Bater no liquidificador o suco e o resto da casca do limão, a hortelã, o azeite e uma pitada de sal.','Assar o lombo com a marinada num envelope de papel-alumínio em forno médio por cerca de 40 minutos; abrir e dourar.','Regar com o molho e servir o restante à parte.']]
+};
+const CARD={
+ yin:[['Desjejum',[['Mamão com farofa de amêndoa (amêndoas moídas) e mel'],['Suco de uva com gengibre'],['Panqueca de massa de banana e castanha com geleia de pimenta','panqueca','geleiapim']]],
+  ['Colação',[['Mix de frutas secas']]],
+  ['Almoço',[['Salada de feijão-fradinho com atum, ovo de codorna, cebola, salsa, coentro e pimenta','fradinho'],['Arroz integral ao alho com brócolis e alho-poró'],['Filé de frango grelhado com açafrão']]],
+  ['Lanche',[['Açaí com granola','granola']]],
+  ['Jantar',[['Sopa de abóbora com gengibre','sopaabo'],['Batatas assadas com noz-moscada e manjericão','batatas'],['Salmão grelhado ao molho de morango','salmao']]],
+  ['Ceia',[['Chá de erva-cidreira'],['Maçã cozida']]]],
+ yang:[['Desjejum',[['Banana com aveia'],['Suco de laranja com acerola'],['Pão integral com pasta de grão-de-bico','pao','hummus']]],
+  ['Colação',[['Salada de frutas frescas']]],
+  ['Almoço',[['Salada mista de folhas verdes, tomate, pepino, azeitonas pretas com sal e azeite'],['Purê de batata-doce'],['Lombo de porco com molho de hortelã','lombo']]],
+  ['Lanche',[['Tapioca recheada (abacaxi com coco)']]],
+  ['Jantar',[['Carpaccio de melão','carpaccio'],['Macarrão de abobrinha e cenoura ao sugo','macarrao'],['Hambúrguer vegano com molho de shiitake','hamburguer']]],
+  ['Ceia',[['Iogurte natural com fruta','iogurte']]]]
+};
+const TESTE=[['Sinto calor frequentemente e transpiro bastante','yang'],['A pressão no local da dor é desagradável','yang'],['Dor em sensação pulsante','yang'],['Falo muito alto','yang'],['Todos percebem que sou calorento','yang'],['Pele e mucosas costumam estar mais secas','yang'],['Gosto muito de esportes e preciso estar em movimento','yang'],['Sinto muito frio','yin'],['A pressão no local da dor me traz alívio','yin'],['Após dormir ainda me sinto cansado','yin'],['Apresento inchaços nas pernas e nos pés','yin'],['Ao transpirar muito, sinto frio','yin'],['Sempre exaurido e esgotado','yin'],['As doenças demoram a ir embora','yin']];
+const DICAS={yin:['Preferir alimentos cozidos, assados ou grelhados. O alimento cru exige um grande gasto de calor para a digestão. Refogar pelo menos por três minutos.','Adicionar o sabor picante nas preparações.','Beber regularmente uma xícara de caldo ou chá quente.','Beber água em temperatura ambiente ou morna.','Preferir alimentos de natureza neutra, morna ou quente.','Ao comer alimentos de natureza fresca ou gelada, adicionar ingredientes de natureza quente.'],
+ yang:['Preferir frutas e verduras cruas ou que sofram pouco calor no cozimento.','Ingerir líquidos frios, principalmente água.','Preferir alimentos de natureza neutra, fria ou gelada, e adicioná-los ao comer alimentos quentes.','Não comer preparações muito quentes: esperar esfriar um pouco.','Acrescentar líquidos como sucos e molhos às preparações.']};
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SAB={'Ácido':'madeira','Amargo':'fogo','Doce':'terra','Picante':'metal','Salgado':'agua'};
+const EL=Object.fromEntries(ELEM.map(e=>[e.id,e]));
+const NATC={'Gelada':'#2a6fd6','Fria':'#3f9be0','Neutra/Fria':'#7fa7c4','Fresca':'#5fb4c4','Neutra':'#9aa0a6','Morna':'#e08a2b','Quente':'#d0342c'};
+const NATS=['Gelada','Fria','Fresca','Neutra','Morna','Quente'];
+const ALI=Object.fromEntries(TAB.map(r=>[r[0],{n:r[0],alc:r[1],inf:r[2],ox:r[3],nat:r[4],sab:r[5]?r[5].split('/'):[]}]));
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const GERAL={id:'geral',nome:'Síndromes gerais',cor:'#6b4fa0'};
+const elDe=id=>EL[id]||GERAL;
+const recPara={};for(const k in RG)RG[k].forEach(id=>(recPara[id]=recPara[id]||[]).push(k));
+const sinPorRG=k=>SIN.filter(s=>s[5]===k);
+const cardRec={};for(const t of ['yin','yang'])CARD[t].forEach(([m,its])=>its.forEach(it=>it.slice(1).forEach(id=>cardRec[id]=t)));
+let S={F:{q:'',alc:0,inf:0,ox:0,nat:'',sab:''},teste:{},sq:'',sel:''};
+try{const t=JSON.parse(localStorage.getItem('aaa-teste')||'null');if(t)S.teste=t}catch(e){}
+const salvar=()=>{try{localStorage.setItem('aaa-teste',JSON.stringify(S.teste))}catch(e){}};
+
+const MENU=[['inicio','Início','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z'],['tabela','Tabela','M4 5h16M4 12h16M4 19h16'],['teste','Yin Yang','M12 3a9 9 0 1 0 0 18 4.5 4.5 0 0 1 0-9 4.5 4.5 0 0 0 0-9z'],['sindromes','Síndromes','M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z'],['receitas','Receitas','M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-2 7 0 9v9'],['cardapios','Cardápios','M5 4h14v16H5zM9 8h6M9 12h6M9 16h4']];
+function menu(r){const base=r.startsWith('el-')?'inicio':r.startsWith('r-')?'receitas':r;
+ $('menu').innerHTML=MENU.map(([id,t,d])=>`<a href="#${id}" ${base===id?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>${t}</a>`).join('')}
+
+function sabDots(sab){return sab.map(s=>`<span class="dot" style="background:${EL[SAB[s]]?.cor||'#999'}" title="${esc(s)}"></span>`).join('')}
+function chipAli(n){const a=ALI[n];return a?`<button class="chip" data-ali="${esc(n)}">${sabDots(a.sab)}${esc(n)}</button>`:`<span class="chip mudo">${esc(n)}</span>`}
+
+/* ---------- início ---------- */
+function roda(){
+ const AR={fogo:[240,300],terra:[300,390],metal:[30,90],agua:[90,150],madeira:[150,240]},RI=116,RO=240,RL=258;
+ const pt=(r,d)=>{const a=d*Math.PI/180;return `${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}`};
+ const setor=([a0,a1])=>`M${pt(RI,a0)} L${pt(RO,a0)} A${RO} ${RO} 0 0 1 ${pt(RO,a1)} L${pt(RI,a1)} A${RI} ${RI} 0 0 0 ${pt(RI,a0)} Z`;
+ const arco=(e,[a0,a1])=>{const m=(a0+a1)/2%360,baixo=m>0&&m<180,r=baixo?RL+30:RL+12;return baixo?`M${pt(r,a1)} A${r} ${r} 0 0 0 ${pt(r,a0)}`:`M${pt(r,a0)} A${r} ${r} 0 0 1 ${pt(r,a1)}`};
+ return `<svg id="roda" viewBox="-312 -312 624 624" role="group" aria-label="Roda dos cinco elementos"><defs>${ELEM.map(e=>`<path id="arc-${e.id}" d="${arco(e,AR[e.id])}"/>`).join('')}</defs>
+ <circle r="${RL}" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"/>
+ ${[240,300,30,90,150].map(d=>`<circle cx="${pt(RL,d).split(' ')[0]}" cy="${pt(RL,d).split(' ')[1]}" r="7" fill="#4a4a4a"/>`).join('')}
+ <image href="roda.webp" x="-${RO}" y="-${RO}" width="${RO*2}" height="${RO*2}"/>
+ ${ELEM.map(e=>`<g class="f" tabindex="0" role="link" aria-label="${e.nome}: ${e.orgao}, sabor ${e.sabor.toLowerCase()}" data-el="${e.id}"><path class="s" d="${setor(AR[e.id])}"/><text class="rot rot-${e.id}" style="fill:${e.cor}"><textPath href="#arc-${e.id}" startOffset="50%" text-anchor="middle">${e.nome}</textPath></text></g>`).join('')}</svg>`;
+}
+function inicio(){
+ return `<section class="hero"><div class="wrap">
+ <div>${roda()}</div>
+ <div><h1>A comida como remédio, em equilíbrio</h1>
+ <p>A Dieta AAA une o pensamento ocidental, alimentos antiácidos, antioxidantes e anti-inflamatórios, à dietética oriental dos cinco elementos e do Yin e Yang. Escolha um elemento na roda ou comece pelo teste.</p>
+ <div class="atalhos">
+  <a href="#teste"><b>Sou mais Yin ou Yang?</b><span>14 perguntas e a dieta para o seu perfil</span></a>
+  <a href="#tabela"><b>Tabela AAA</b><span>${TAB.length} alimentos com natureza e sabor</span></a>
+  <a href="#sindromes"><b>Síndromes</b><span>${SIN.length} síndromes com alimentos indicados</span></a>
+  <a href="#receitas"><b>Receitas</b><span>${Object.keys(REC).length} preparações do livro</span></a>
+ </div></div></div></section>
+ <section class="sec"><div class="wrap"><h2>Os três As</h2><p class="lead">Nem todo alimento saudável é AAA ao mesmo tempo, e não precisa ser. O que importa é o saldo do dia.</p>
+ <div class="tres">
+  <div class="a"><h3>Antioxidante</h3><p>Neutraliza os efeitos nocivos dos excessos: da correria do dia a dia, do trabalho sem pausa e até do esporte.</p></div>
+  <div class="a"><h3>Antiácida</h3><p>As funções bioquímicas do organismo precisam de um meio favorável. O sangue deve ser levemente alcalino, com pH entre 7,35 e 7,45.</p></div>
+  <div class="a"><h3>Anti-inflamatória</h3><p>O sistema imunológico precisa de equilíbrio entre substâncias pró e anti-inflamatórias para responder bem.</p></div>
+ </div>
+ <div class="regra"><div style="flex:1 1 280px"><h3 style="font-size:22px">Saldo de 3 para 1</h3><p style="margin:4px 0 0;color:var(--soft)">A soma de tudo o que se come num dia deve ter ao menos 3 alimentos anti-inflamatórios, antiácidos ou antioxidantes para cada 1 inflamatório, ácido ou oxidante, cerca de 75% para 25%.</p></div>
+ <div class="bar" aria-label="75% alimentos AAA, 25% outros"><i style="flex:3;background:#2e8b3a">75% AAA</i><i style="flex:1;background:#c4161c">25%</i></div></div>
+ </div></section>
+ <section class="sec" style="padding-top:0"><div class="wrap livro"><img src="capa.jpg" alt="Capa do livro Dieta AAA, com a roda dos cinco elementos feita de frutas e legumes">
+ <div><h2>Sobre o livro</h2><p class="lead" style="margin-bottom:10px"><i>Dieta AAA: Antiácida, Antioxidante, Anti-inflamatória e sua abordagem na dietética oriental</i>. São Paulo: Livraria e Editora Andreoli, 2017.</p>
+ <p style="margin:0">Fernando Fernandes, fisioterapeuta especialista em Acupuntura, com os nutricionistas e acupunturistas Antonio Moreira, Mônica Gandarela e Tânia Motta.</p>
+ <p class="aviso">Para uma avaliação das síndromes e das necessidades de cada pessoa, o livro recomenda a ajuda de um profissional de Acupuntura e de um Nutricionista.</p></div></div></section>`;
+}
+
+/* ---------- elemento ---------- */
+function elemento(id){
+ const e=EL[id];if(!e)return inicio();
+ const al=TAB.filter(r=>(r[5]||'').split('/').some(s=>SAB[s]===id)).map(r=>r[0]);
+ const sins=SIN.filter(s=>s[1]===id);const rgs=[...new Set(sins.map(s=>s[5]))];const recs=[...new Set(rgs.flatMap(k=>RG[k]))];
+ const i=ELEM.indexOf(e),gera=ELEM[(i+1)%5],ctrl=ELEM[(i+2)%5];
+ return `<section class="faixa" style="background:${e.cor}"><div class="wrap"><a class="voltar" href="#inicio">← Roda dos elementos</a>
+ <h1>${e.nome}</h1><p>${esc(e.ciclo)}</p>
+ <div class="tags"><span>Órgão: ${esc(e.orgao)}</span><span>Sabor: ${e.sabor}</span><span>Gera: ${gera.nome}</span><span>Controla: ${ctrl.nome}</span></div></div></section>
+ <section class="sec"><div class="wrap"><h2>Alimentos de sabor ${e.sabor.toLowerCase()}</h2><p class="lead">Da Tabela AAA, ${al.length} alimentos têm o sabor que abastece ${e.orgao.toLowerCase()}. Toque num alimento para ver as propriedades.</p>
+ <div class="chips">${al.map(chipAli).join('')}</div></div></section>
+ <section class="sec" style="padding-top:0"><div class="wrap"><h2>Síndromes de ${e.nome.toLowerCase()}</h2><p class="lead">${sins.length} síndromes energéticas ligadas a este elemento.</p>${sins.map(sinHTML).join('')}</div></section>
+ <section class="sec" style="padding-top:0"><div class="wrap"><h2>Preparações recomendadas</h2><div class="lista">${recs.map(cardRecHTML).join('')}</div></div></section>`;
+}
+
+/* ---------- síndromes ---------- */
+function sinHTML(s){
+ const e=elDe(s[1]),i=SIN.indexOf(s);
+ return `<details class="sin" style="--c:${e.cor}" ${S.sel==='s'+i?'open':''}><summary><span><b>${esc(s[0])}</b><small>${esc(s[2])}</small></span></summary><div class="corpo">
+ <h4>Sabor e temperatura indicados</h4><div>${esc(s[3])}</div>
+ <h4>Alimentos</h4><div class="chips">${G[s[4]].split(', ').map(chipAli).join('')}</div>
+ <h4>Preparações</h4><div class="chips">${RG[s[5]].map(id=>`<a class="chip" href="#r-${id}">${esc(REC[id][0])}</a>`).join('')}</div></div></details>`;
+}
+function sindromes(){
+ const q=norm(S.sq),el=S.sel&&!S.sel.startsWith('s')?S.sel:'';
+ const lst=SIN.filter(s=>(!el||s[1]===el)&&(!q||norm(s[0]+' '+s[2]).includes(q)));
+ const fs=[['','Todas'],['geral','Gerais'],...ELEM.map(e=>[e.id,e.nome])];
+ return `<section class="sec"><div class="wrap"><h1 style="font-size:clamp(30px,4.5vw,44px);margin-bottom:8px">Síndromes energéticas</h1>
+ <p class="lead">Busque por um sintoma, como insônia, azia ou lombalgia, e veja o sabor, a temperatura, os alimentos e as preparações indicadas pelo livro.</p>
+ <div class="ferr"><input class="busca" id="sq" type="search" placeholder="Buscar sintoma ou síndrome" value="${esc(S.sq)}" aria-label="Buscar sintoma ou síndrome">
+ <div class="grupo">${fs.map(([id,t])=>`<button class="chip" data-sel="${id}" aria-pressed="${el===id}">${id?`<span class="dot" style="background:${elDe(id).cor}"></span>`:''}${t}</button>`).join('')}</div></div>
+ <p class="conta">${lst.length} de ${SIN.length} síndromes</p><div id="sl">${lst.map(sinHTML).join('')||'<p>Nenhuma síndrome com esse termo.</p>'}</div>
+ <p class="aviso">Para melhor avaliação é necessária a ajuda de um profissional de Acupuntura e de um Nutricionista.</p></div></section>`;
+}
+
+/* ---------- tabela ---------- */
+function filtra(){const F=S.F,q=norm(F.q);return TAB.filter(r=>(!q||norm(r[0]).includes(q))&&(!F.alc||r[1])&&(!F.inf||r[2])&&(!F.ox||r[3])&&(!F.nat||r[4].includes(F.nat))&&(!F.sab||(r[5]||'').split('/').includes(F.sab)))}
+const sim=v=>`<span class="sim ${v?'s':'n'}">${v?'Sim':'Não'}</span>`;
+function linhas(){const l=filtra();return [l,l.map(r=>`<tr><td class="n"><button class="lk" data-ali="${esc(r[0])}">${esc(r[0])}</button></td><td data-l="Alcalino">${sim(r[1])}</td><td data-l="Anti-inflamatório">${sim(r[2])}</td><td data-l="Antioxidante">${sim(r[3])}</td><td data-l="Natureza"><span class="nat"><span class="dot" style="background:${NATC[r[4]]}"></span>${esc(r[4])}</span></td><td data-l="Sabor"><span class="nat">${sabDots(r[5]?r[5].split('/'):[])} ${esc(r[5]||'não informado')}</span></td></tr>`).join('')]}
+function tabela(){
+ const F=S.F,[l,h]=linhas();
+ return `<section class="sec"><div class="wrap"><h1 style="font-size:clamp(30px,4.5vw,44px);margin-bottom:8px">Tabela AAA</h1>
+ <p class="lead">Cada alimento com as três propriedades, a natureza (o efeito na temperatura interna) e o sabor, que liga o alimento a um elemento e a um órgão.</p>
+ <div class="ferr"><input class="busca" id="fq" type="search" placeholder="Buscar alimento" value="${esc(F.q)}" aria-label="Buscar alimento">
+ <div class="grupo"><span>Só os</span>${[['alc','Alcalinos'],['inf','Anti-inflamatórios'],['ox','Antioxidantes']].map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${!!F[k]}">${t}</button>`).join('')}</div>
+ <div class="grupo"><span>Natureza</span>${NATS.map(n=>`<button class="chip" data-nat="${n}" aria-pressed="${F.nat===n}"><span class="dot" style="background:${NATC[n]}"></span>${n}</button>`).join('')}</div>
+ <div class="grupo"><span>Sabor</span>${Object.keys(SAB).map(s=>`<button class="chip" data-sab="${s}" aria-pressed="${F.sab===s}"><span class="dot" style="background:${EL[SAB[s]].cor}"></span>${s} · ${EL[SAB[s]].nome}</button>`).join('')}</div></div>
+ <p class="conta" id="tc">${l.length} de ${TAB.length} alimentos</p>
+ <table class="stack"><thead><tr><th>Alimento</th><th>Alcalino</th><th>Anti-inflamatório</th><th>Antioxidante</th><th>Natureza</th><th>Sabor</th></tr></thead><tbody id="tb">${h}</tbody></table>
+ <p class="aviso">Na tabela do livro, a Couve de Bruxelas aparece sem o sabor preenchido.</p></div></section>`;
+}
+function atualizaTabela(){const [l,h]=linhas();$('tb').innerHTML=h;$('tc').textContent=`${l.length} de ${TAB.length} alimentos`}
+
+/* ---------- teste ---------- */
+function resultado(){
+ const yin=TESTE.filter((t,i)=>S.teste[i]&&t[1]==='yin').length,yang=TESTE.filter((t,i)=>S.teste[i]&&t[1]==='yang').length;
+ if(!yin&&!yang)return `<div class="res" style="background:var(--panel);border:1px solid var(--line)"><p style="margin:0;color:var(--soft)">Marque as frases com que você mais se identifica. O resultado aparece aqui.</p></div>`;
+ const t=yin===yang?null:yin>yang?'yin':'yang';
+ const cor=yin===yang?['#2a4c9c','#c4161c']:['#cfdcff','#ffb0a6'];const bal=`<div class="balanca" style="background:rgba(255,255,255,.2)" aria-label="${yin} Yin e ${yang} Yang"><i style="flex:${yin};background:${cor[0]}"></i><i style="flex:${yang};background:${cor[1]}"></i></div><div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px"><span>Yin: ${yin}</span><span>Yang: ${yang}</span></div>`;
+ if(!t)return `<div class="res" style="background:var(--panel);border:1px solid var(--line)"><h3>Empate entre Yin e Yang</h3>${bal}<p>As marcações ficaram equilibradas. Vale olhar as duas orientações e, para uma avaliação melhor, procurar um profissional de Acupuntura e um Nutricionista.</p></div>`;
+ const c=t==='yin'?'#2a4c9c':'#c4161c',o=t==='yin'?'Yang':'Yin';
+ return `<div class="res" style="background:${c};color:#fff"><h3>Seu organismo está mais ${t==='yin'?'Yin':'Yang'}</h3>${bal}
+ <p>${t==='yin'?'Quem sente muito frio e se cansa com frequência precisa de calor e de alimentos energeticamente mais Yang.':'Quem é mais ativo e calorento precisa de uma alimentação mais Yin, que refresque.'} A dieta deve ter ênfase no ${o}:</p>
+ <ul>${DICAS[t].map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
+ <p style="margin:16px 0 0;display:flex;flex-wrap:wrap;gap:10px"><a class="btn" style="background:#fff;color:${c}" href="#cardapios">Ver o cardápio para pessoas ${t==='yin'?'Yin':'Yang'}</a><button class="btn sec2" style="color:#fff;border-color:rgba(255,255,255,.5)" id="limpa">Refazer o teste</button></p></div>`;
+}
+function teste(){
+ return `<section class="sec"><div class="wrap"><h1 style="font-size:clamp(30px,4.5vw,44px);margin-bottom:8px">Sou mais Yin ou mais Yang?</h1>
+ <p class="lead">Marque as condições em que você mais se encaixa. Assim dá para avaliar se o organismo está mais Yin ou mais Yang e traçar uma dieta adequada ao seu perfil.</p>
+ <div class="teste">${TESTE.map((t,i)=>`<label><input type="checkbox" id="t${i}" data-t="${i}" ${S.teste[i]?'checked':''}>${esc(t[0])}</label>`).join('')}</div>
+ <div id="res">${resultado()}</div></div></section>`;
+}
+
+/* ---------- receitas ---------- */
+function cardRecHTML(id){const r=REC[id],k=recPara[id],s=k?sinPorRG(k[0]):[];
+ const sub=k?s.slice(0,2).map(x=>x[0]).join(', ')+(s.length>2?` e mais ${s.length-2}`:''):`Cardápio para pessoas ${cardRec[id]==='yin'?'Yin':'Yang'}`;
+ const c=k?elDe(s[0]?.[1]).cor:(cardRec[id]==='yin'?'#2a4c9c':'#c4161c');
+ return `<a class="card" href="#r-${id}" style="border-top:5px solid ${c}"><h3>${esc(r[0])}</h3><small>${esc(sub)}${r[3]?' · sugestão, só foto no livro':''}</small></a>`}
+function receitas(){
+ const q=norm(S.rq||'');const ok=id=>!q||norm(REC[id][0]+' '+REC[id][1].join(' ')).includes(q);
+ const sind=[...new Set(Object.values(RG).flat())].filter(ok),card=Object.keys(REC).filter(id=>!recPara[id]&&ok(id));
+ return `<section class="sec"><div class="wrap"><h1 style="font-size:clamp(30px,4.5vw,44px);margin-bottom:8px">Receitas</h1>
+ <p class="lead">As preparações recomendadas para cada síndrome e as receitas dos cardápios Yin e Yang. Busque por um ingrediente, como abóbora ou gengibre.</p>
+ <div class="ferr"><input class="busca" id="rq" type="search" placeholder="Buscar receita ou ingrediente" value="${esc(S.rq||'')}" aria-label="Buscar receita ou ingrediente"></div>
+ <div id="rl"><h2 style="font-size:26px;margin:8px 0 12px">Para as síndromes</h2><div class="lista">${sind.map(cardRecHTML).join('')||'<p>Nenhuma.</p>'}</div>
+ <h2 style="font-size:26px;margin:28px 0 12px">Dos cardápios Yin e Yang</h2><div class="lista">${card.map(cardRecHTML).join('')||'<p>Nenhuma.</p>'}</div></div></div></section>`;
+}
+function itens(arr,ol){let h='',cur='';for(const x of arr){const m=x.match(/^(Molho|Geleia|Calda|Brotos em casa): ?(.*)$/);const g=m?m[1]:'';if(g!==cur){cur=g;if(g)h+=`<li class="sub">${g==='Brotos em casa'?'Brotos germinados em casa':g}</li>`}h+=`<li>${esc(m?m[2]:x)}</li>`}return ol?`<ol>${h.replace(/<li class="sub">/g,'<li class="sub" style="margin-left:-1.3em">')}</ol>`:`<ul>${h}</ul>`}
+function receita(id){
+ const r=REC[id];if(!r)return receitas();
+ const k=recPara[id],s=k?k.flatMap(sinPorRG):[];
+ const c=k?elDe(s[0]?.[1]).cor:(cardRec[id]==='yin'?'#2a4c9c':'#c4161c');
+ return `<section class="faixa" style="background:${c}"><div class="wrap rec"><a class="voltar" href="#receitas">← Receitas</a><h1>${esc(r[0])}</h1>
+ <p>${k?'Indicada para: '+esc(s.map(x=>x[0]).join(', ')):`Do cardápio para pessoas ${cardRec[id]==='yin'?'Yin':'Yang'}`}</p></div></section>
+ <section class="sec"><div class="wrap rec">${r[3]?'<div class="semtexto" style="margin:0 0 16px">No livro, esta preparação aparece só com a foto. O preparo abaixo é uma sugestão feita com os alimentos indicados, e não faz parte do texto do livro.</div>':''}${r[2].length?`<div class="cols"><div class="a"><h3>Ingredientes</h3>${itens(r[1])}</div><div class="a"><h3>Preparo</h3>${itens(r[2],1)}</div></div>`:`<div class="semtexto">No livro, esta preparação aparece só com a foto, sem a receita escrita.</div>`}
+ ${s.length?`<h2 style="font-size:24px;margin:26px 0 10px">Alimentos indicados para essas síndromes</h2><div class="chips">${[...new Set(s.flatMap(x=>G[x[4]].split(', ')))].map(chipAli).join('')}</div>`:''}</div></section>`;
+}
+
+/* ---------- cardápios ---------- */
+function cardapios(){
+ const col=(t,c,tit,sub)=>`<div class="coluna"><header style="background:${c}"><h3>${tit}</h3><p>${sub}</p></header>${CARD[t].map(([m,its])=>`<div class="ref"><b>${m}</b>${its.map(it=>`<div>${esc(it[0])}${it.length>1?' · '+it.slice(1).map(id=>`<a href="#r-${id}">receita${it.length>2?': '+esc(REC[id][0].split(' (')[0].toLowerCase()):''}</a>`).join(' · '):''}</div>`).join('')}</div>`).join('')}</div>`;
+ return `<section class="sec"><div class="wrap"><h1 style="font-size:clamp(30px,4.5vw,44px);margin-bottom:8px">Cardápios Yin e Yang</h1>
+ <p class="lead">Um dia inteiro de refeições para cada perfil. Não sabe o seu? <a href="#teste" style="color:var(--azul);font-weight:700">Faça o teste</a>. Procure se alimentar de 3 em 3 horas, com a alimentação fracionada ao longo do dia.</p>
+ <div class="card2">${col('yin','#2a4c9c','Para pessoas Yin','Sentem frio e cansaço: precisam de alimentos mais Yang, que aquecem')}${col('yang','#c4161c','Para pessoas Yang','Ativas e calorentas: precisam de alimentos mais Yin, que refrescam')}</div>
+ <p class="aviso">A quantidade total de alimentos varia conforme a necessidade de cada pessoa e o objetivo da dieta. Consulte um nutricionista para uma avaliação individual.</p></div></section>`;
+}
+
+/* ---------- painel do alimento ---------- */
+function abreAli(n){
+ const a=ALI[n];if(!a)return;const sins=SIN.filter(s=>G[s[4]].split(', ').includes(n));
+ const pr=[['Alcalino',a.alc],['Anti-inflamatório',a.inf],['Antioxidante',a.ox]];
+ $('pcx').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><h3 id="ptit">${esc(n)}</h3><button class="btn sec2" id="fecha" aria-label="Fechar">Fechar</button></div>
+ <div class="props">${pr.map(([t,v])=>`<div style="background:${v?'#2e8b3a':'var(--line)'};color:${v?'#fff':'var(--soft)'}">${t}<br>${v?'Sim':'Não'}</div>`).join('')}</div>
+ <p style="margin:6px 0"><b>Natureza:</b> <span class="nat"><span class="dot" style="background:${NATC[a.nat]}"></span>${esc(a.nat)}</span></p>
+ <p style="margin:6px 0"><b>Sabor:</b> ${a.sab.length?a.sab.map(s=>`<span class="nat" style="margin-right:10px"><span class="dot" style="background:${EL[SAB[s]].cor}"></span>${s} (${EL[SAB[s]].nome}, ${EL[SAB[s]].orgao.split(' e ')[0].toLowerCase()})</span>`).join(''):'não informado no livro'}</p>
+ ${sins.length?`<p style="margin:16px 0 8px"><b>Indicado nas síndromes</b></p><div class="chips">${sins.map(s=>`<a class="chip" href="#sindromes" data-abre="s${SIN.indexOf(s)}"><span class="dot" style="background:${elDe(s[1]).cor}"></span>${esc(s[0])}</a>`).join('')}</div>`:''}`;
+ $('painel').hidden=false;$('fecha').focus();
+}
+const fecha=()=>{$('painel').hidden=true};
+$('painel').addEventListener('click',e=>{if(e.target.id==='painel'||e.target.id==='fecha')fecha();const ab=e.target.closest('[data-abre]');if(ab){S.sel=ab.dataset.abre;S.sq='';fecha();if(location.hash==='#sindromes'){e.preventDefault();render()}}});
+addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
+
+/* ---------- roteamento ---------- */
+function render(){
+ const r=location.hash.slice(1)||'inicio';menu(r);fecha();
+ const v=r==='tabela'?tabela():r==='teste'?teste():r==='sindromes'?sindromes():r==='receitas'?receitas():r==='cardapios'?cardapios():r.startsWith('el-')?elemento(r.slice(3)):r.startsWith('r-')?receita(r.slice(2)):inicio();
+ $('app').innerHTML=v;if(r==='sindromes'&&S.sel.startsWith('s'))setTimeout(()=>document.querySelector('details.sin[open]')?.scrollIntoView({block:'center'}),30);else scrollTo({top:0});
+}
+addEventListener('hashchange',render);
+const app=$('app');
+app.addEventListener('click',e=>{
+ const t=e.target;const g=t.closest('[data-el]');if(g){location.hash='el-'+g.dataset.el;return}
+ const al=t.closest('[data-ali]');if(al){abreAli(al.dataset.ali);return}
+ const f=t.closest('[data-f]');if(f){S.F[f.dataset.f]=S.F[f.dataset.f]?0:1;f.setAttribute('aria-pressed',!!S.F[f.dataset.f]);atualizaTabela();return}
+ const n=t.closest('[data-nat]');if(n){S.F.nat=S.F.nat===n.dataset.nat?'':n.dataset.nat;document.querySelectorAll('[data-nat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nat===S.F.nat));atualizaTabela();return}
+ const s=t.closest('[data-sab]');if(s){S.F.sab=S.F.sab===s.dataset.sab?'':s.dataset.sab;document.querySelectorAll('[data-sab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sab===S.F.sab));atualizaTabela();return}
+ const sl=t.closest('[data-sel]');if(sl){S.sel=sl.dataset.sel;render();return}
+ if(t.id==='limpa'){S.teste={};salvar();render()}
+});
+app.addEventListener('keydown',e=>{const g=e.target.closest('[data-el]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash='el-'+g.dataset.el}});
+app.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='fq'){S.F.q=t.value;atualizaTabela()}
+ if(t.id==='sq'){S.sq=t.value;const q=norm(S.sq),el=S.sel&&!S.sel.startsWith('s')?S.sel:'';const l=SIN.filter(s=>(!el||s[1]===el)&&(!q||norm(s[0]+' '+s[2]).includes(q)));$('sl').innerHTML=l.map(sinHTML).join('')||'<p>Nenhuma síndrome com esse termo.</p>';document.querySelector('.conta').textContent=`${l.length} de ${SIN.length} síndromes`}
+ if(t.id==='rq'){S.rq=t.value;const y=scrollY;const tmp=document.createElement('div');tmp.innerHTML=receitas();$('rl').replaceWith(tmp.querySelector('#rl'));scrollTo({top:y})}
+});
+app.addEventListener('change',e=>{const t=e.target;if(t.dataset.t!=null){S.teste[t.dataset.t]=t.checked?1:0;salvar();$('res').innerHTML=resultado()}});
+addEventListener('claude:export',e=>{const r=location.hash.slice(1);if(r==='tabela')e.detail.setRows('table',filtra().map(x=>({Alimento:x[0],Alcalino:x[1]?'Sim':'Não','Anti-inflamatório':x[2]?'Sim':'Não',Antioxidante:x[3]?'Sim':'Não',Natureza:x[4],Sabor:x[5]})))});
+const boot=h=>{if(h&&h.F){S.F=h.F;S.sq=h.sq||'';S.rq=h.rq||'';if(h.teste)S.teste=h.teste}render()};
+window.claude?.hot?.snapshot?.(()=>({F:S.F,sq:S.sq,rq:S.rq||'',teste:S.teste}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script></body></html>
