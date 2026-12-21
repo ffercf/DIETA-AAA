@@ -19,13 +19,16 @@ As respostas do teste ficam salvas só no navegador de quem usa.
 | `index.html` | O aplicativo inteiro: páginas, dados e código |
 | `capa.jpg` | Capa do livro, usada na página inicial |
 | `roda.webp` | A roda dos cinco elementos da capa, usada no topo da página inicial |
+| `apple-touch-icon.png`, `icone-192.png`, `icone-512.png`, `favicon.png` | Ícone do aplicativo na tela do celular e na aba do navegador |
+| `manifest.json` | Nome e ícone do aplicativo quando ele é adicionado à tela inicial |
+| `preview.jpg` | Imagem que aparece quando o link é compartilhado |
 
 Não precisa instalar nada, nem fazer build.
 
 ## Como publicar no GitHub Pages
 
 1. Crie um repositório novo no GitHub, por exemplo `dieta-aaa`.
-2. Envie os arquivos `index.html`, `capa.jpg`, `roda.webp` e `README.md` para a raiz do repositório (botão **Add file → Upload files**).
+2. Envie todos os arquivos para a raiz do repositório, fora de qualquer pasta (botão **Add file → Upload files**).
 3. Vá em **Settings → Pages**.
 4. Em **Build and deployment**, escolha **Deploy from a branch**, a branch `main` e a pasta `/ (root)`. Clique em **Save**.
 5. Em alguns minutos o endereço aparece na mesma tela, no formato `https://SEU-USUARIO.github.io/dieta-aaa/`.
